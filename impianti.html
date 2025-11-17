@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Impianti | RES - Recupero Etico Sostenibile</title>
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Stili specifici per modali impianti -->
+  <style>
+    .plant-modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+      padding: 20px;
+    }
+
+    .plant-modal-overlay.active {
+      display: flex;
+    }
+
+    .plant-modal {
+      background: #fff;
+      border-radius: 16px;
+      max-width: 960px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 24px 28px 28px;
+      position: relative;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.4);
+      animation: plantModalIn 0.25s ease-out;
+    }
+
+    @keyframes plantModalIn {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .plant-modal-close {
+      position: sticky;
+      top: 0;
+      float: right;
+      margin-left: auto;
+      border: none;
+      background: transparent;
+      font-size: 26px;
+      font-weight: 600;
+      color: #555;
+      cursor: pointer;
+      z-index: 10;
+    }
+
+    .plant-modal h3 {
+      margin: 8px 0 12px;
+      font-size: 24px;
+      font-weight: 800;
+      color: #1A1A1A;
+    }
+
+    .plant-modal-meta {
+      font-size: 13px;
+      color: #777;
+      margin-bottom: 16px;
+    }
+
+    .plant-modal-hero {
+      margin: 12px 0 20px;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 14px 34px rgba(0,0,0,0.25);
+    }
+
+    .plant-modal-hero img {
+      width: 100%;
+      display: block;
+      object-fit: cover;
+      max-height: 320px;
+    }
+
+    .plant-modal p {
+      font-size: 14px;
+      color: #555;
+      line-height: 1.8;
+      margin-bottom: 10px;
+    }
+
+    .plant-modal ul {
+      padding-left: 18px;
+      margin: 8px 0 14px;
+    }
+
+    .plant-modal li {
+      font-size: 14px;
+      color: #555;
+      margin-bottom: 4px;
+    }
+
+    .plant-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(140px,1fr));
+      gap: 10px;
+      margin: 10px 0 18px;
+    }
+
+    .plant-gallery img {
+      width: 100%;
+      border-radius: 10px;
+      object-fit: cover;
+      max-height: 160px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.18);
+    }
+
+    @media (max-width: 768px) {
+      .plant-modal {
+        padding: 20px 16px 22px;
+      }
+    }
+
+    .plant-card-actions {
+      margin-top: 12px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="navbar-container">
+      <div class="navbar-logo">
+        <svg class="logo-icon" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="15" cy="15" r="6" fill="#C3173B"/>
+          <circle cx="45" cy="15" r="6" fill="#003D82"/>
+          <circle cx="30" cy="40" r="6" fill="#E87722"/>
+          <line x1="15" y1="15" x2="30" y2="40" stroke="#003D82" stroke-width="2"/>
+          <line x1="45" y1="15" x2="30" y2="40" stroke="#C3173B" stroke-width="2"/>
+        </svg>
+        <span>RES</span>
+      </div>
+      <button class="navbar-toggle" id="navToggle">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="navbar-menu" id="navMenu">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="azienda.html" class="nav-link">Azienda</a></li>
+        <li><a href="impianti.html" class="nav-link active">Impianti</a></li>
+        <li><a href="centro-ricerca.html" class="nav-link">Centro Ricerca</a></li>
+        <li><a href="contatti.html" class="nav-link">Contatti</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero" style="min-height: 320px; margin-top:70px;">
+    <div class="hero-background"></div>
+    <div class="hero-content">
+      <div class="hero-text">
+        <h1 class="hero-title">Impianti</h1>
+        <p class="hero-subtitle">
+          Una rete di impianti integrati per la gestione dei rifiuti, il recupero di materia ed energia e la produzione di compost e materie prime seconde.
+        </p>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-shape"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Intro -->
+  <section class="services">
+    <div class="container">
+      <div class="section-header">
+        <h2>Gestione integrata dei rifiuti</h2>
+        <p>Dal conferimento al recupero, passando per trattamento, selezione e valorizzazione</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card" style="grid-column:1 / -1;">
+          <p>
+            La gestione dei rifiuti è l’insieme delle politiche, procedure e metodologie volte a gestire l’intero processo dei rifiuti, dalla loro produzione fino alla destinazione finale. Comprende la fase di trattamento (recupero o smaltimento) e il riutilizzo/riciclo dei materiali di scarto, solitamente prodotti dall’attività umana, nel tentativo di ridurre al minimo i loro effetti sul territorio.
+          </p>
+          <p>
+            La corretta gestione dei rifiuti non pericolosi, di origine urbana o speciale, è alla base dei principi che l’Unione Europea ha stabilito con una specifica normativa. In questa ottica, RES ha settorializzato la sua attività, implementando e specializzando i poli impiantistici.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Griglia impianti -->
+  <section class="services" style="background:#fff;">
+    <div class="container">
+      <div class="section-header">
+        <h2>I nostri impianti</h2>
+        <p>Punti chiave del sistema RES per il recupero di materia ed energia</p>
+      </div>
+
+      <div class="services-grid">
+        <!-- 1. TMB con CSS -->
+        <div class="service-card">
+          <img src="IMMAGINI/Impianto-di-trattamento-meccanico-biologico-con-produzione-di-CSS2.jpg"
+               alt="Impianto TMB con produzione di CSS"
+               style="width:100%;border-radius:12px;margin-bottom:16px;object-fit:cover;max-height:200px;">
+          <h3>Impianto TMB con produzione di CSS</h3>
+          <p>
+            Impianto di trattamento meccanico‑biologico ubicato a Tufo Colonoco (IS), dedicato ai rifiuti urbani e speciali non pericolosi con produzione di CSS.
+          </p>
+          <div class="plant-card-actions">
+            <button class="btn btn-outline plant-modal-open" data-modal="tmbModal">Scopri di più</button>
+          </div>
+        </div>
+
+        <!-- 2. Cogeneratore -->
+        <div class="service-card">
+          <img src="IMMAGINI/Cogeneratore-per-recupero-energetico.jpg"
+               alt="Cogeneratore per recupero energetico"
+               style="width:100%;border-radius:12px;margin-bottom:16px;object-fit:cover;max-height:200px;">
+          <h3>Cogeneratore per recupero energetico</h3>
+          <p>
+            Impianto di cogenerazione alimentato dal biogas proveniente dai rifiuti, con produzione continua di energia elettrica immessa in rete.
+          </p>
+          <div class="plant-card-actions">
+            <button class="btn btn-outline plant-modal-open" data-modal="cogModal">Scopri di più</button>
+          </div>
+        </div>
+
+        <!-- 3. Discarica -->
+        <div class="service-card">
+          <img src="IMMAGINI/Discarica_3_1.jpg"
+               alt="Discarica per rifiuti non pericolosi"
+               style="width:100%;border-radius:12px;margin-bottom:16px;object-fit:cover;max-height:200px;">
+          <h3>Discarica per rifiuti non pericolosi</h3>
+          <p>
+            Discarica ubicata a Tufo Colonoco (IS) per rifiuti non pericolosi, inserita nel Piano Regionale di Gestione dei Rifiuti e dotata di presidi ambientali.
+          </p>
+          <div class="plant-card-actions">
+            <button class="btn btn-outline plant-modal-open" data-modal="discaricaModal">Scopri di più</button>
+          </div>
+        </div>
+
+        <!-- 4. Fotovoltaico -->
+        <div class="service-card">
+          <img src="IMMAGINI/Fotovoltaico_1_1.jpg"
+               alt="Impianto fotovoltaico"
+               style="width:100%;border-radius:12px;margin-bottom:16px;object-fit:cover;max-height:200px;">
+          <h3>Impianto fotovoltaico</h3>
+          <p>
+            Impianto fotovoltaico a terra da 1 MW, perfettamente integrato nel territorio, per la produzione di energia rinnovabile e la riduzione delle emissioni.
+          </p>
+          <div class="plant-card-actions">
+            <button class="btn btn-outline plant-modal-open" data-modal="fvModal">Scopri di più</button>
+          </div>
+        </div>
+
+        <!-- 5. Compostaggio -->
+        <div class="service-card">
+          <img src="IMMAGINI/Impianto-di-compostaggio.jpg"
+               alt="Impianto di compostaggio"
+               style="width:100%;border-radius:12px;margin-bottom:16px;object-fit:cover;max-height:200px;">
+          <h3>Impianto di compostaggio</h3>
+          <p>
+            Impianto a maturazione forzata in tunnel per la trasformazione controllata della frazione organica in compost.
+          </p>
+          <div class="plant-card-actions">
+            <button class="btn btn-outline plant-modal-open" data-modal="compostModal">Scopri di più</button>
+          </div>
+        </div>
+
+        <!-- 6. Selezione con CSS -->
+        <div class="service-card">
+          <img src="IMMAGINI/Selezione_1.jpg"
+               alt="Impianto di selezione con produzione di CSS"
+               style="width:100%;border-radius:12px;margin-bottom:16px;object-fit:cover;max-height:200px;">
+          <h3>Impianto di selezione con produzione di CSS</h3>
+          <p>
+            Impianto di valorizzazione della raccolta differenziata dei rifiuti da imballaggio, con linee dedicate e selettori ottici.
+          </p>
+          <div class="plant-card-actions">
+            <button class="btn btn-outline plant-modal-open" data-modal="selezioneCssModal">Scopri di più</button>
+          </div>
+        </div>
+
+        <!-- 7. Selezione spinta plastiche -->
+        <div class="service-card">
+          <img src="IMMAGINI/Impianto-Selezione-Spinta-3.jpg"
+               alt="Impianto di selezione spinta delle plastiche"
+               style="width:100%;border-radius:12px;margin-bottom:16px;object-fit:cover;max-height:200px;">
+          <h3>Impianto di selezione spinta delle plastiche</h3>
+          <p>
+            Linea avanzata per la selezione spinta degli imballaggi in plastica, suddivisi per polimero e colore con alte prestazioni.
+          </p>
+          <div class="plant-card-actions">
+            <button class="btn btn-outline plant-modal-open" data-modal="selezioneSpintaModal">Scopri di più</button>
+          </div>
+        </div>
+
+        <!-- 8. Impianto di lavaggio -->
+        <div class="service-card">
+          <img src="IMMAGINI/Impianto-di-lavaggio-2.jpg"
+               alt="Impianto di lavaggio"
+               style="width:100%;border-radius:12px;margin-bottom:16px;object-fit:cover;max-height:200px;">
+          <h3>Impianto di lavaggio</h3>
+          <p>
+            Linea di lavaggio per PET (e predisposta per HDPE/PP) che produce scaglie in r‑PET di qualità prossima al polimero vergine.
+          </p>
+          <div class="plant-card-actions">
+            <button class="btn btn-outline plant-modal-open" data-modal="lavaggioModal">Scopri di più</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testo finale -->
+  <section class="services">
+    <div class="container">
+      <div class="section-header">
+        <h2>Un circuito innovativo e virtuoso</h2>
+        <p>Dalla gestione delle discariche al recupero energetico, un sistema integrato al servizio del territorio</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card" style="grid-column:1 / -1;">
+          <p>
+            Attualmente RES estende il suo campo di azione dalla gestione di discariche alla conduzione di presidi ambientali finalizzati alla tutela dell’ambiente. Il polo di selezione dei rifiuti non differenziati di Tufo Colonoco rappresenta il primo fondamentale passo verso l’attuazione dei più moderni principi di gestione dei rifiuti.
+          </p>
+          <p>
+            L’impianto risponde pienamente alle esigenze del Piano regionale di gestione dei rifiuti, che prevede il trattamento attraverso processi di riduzione volumetrica, recupero energetico, produzione di compost e minimizzazione dello smaltimento in discarica, completando la dotazione tecnologica con un impianto per il recupero energetico dei gas di discarica e un impianto di selezione dei rifiuti non pericolosi sito a Pozzilli.
+          </p>
+          <p>
+            Un circuito innovativo e virtuoso, attento alle esigenze del territorio e orientato a trasformare i rifiuti in risorse per una crescita sostenibile.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-section">
+          <h4>RES</h4>
+          <p>Recupero Etico Sostenibile S.p.A.<br>Leader nella circular economy</p>
+        </div>
+        <div class="footer-section">
+          <h4>Link utili</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="azienda.html">Azienda</a></li>
+            <li><a href="centro-ricerca.html">Centro Ricerca</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4>Contatti</h4>
+          <p>Email: info@recuperoeticosostenibile.it<br>Tel: +39 0865 290645</p>
+        </div>
+        <div class="footer-section">
+          <h4>Seguici</h4>
+          <div class="social-links">
+            <a href="#" class="social-link">LinkedIn</a>
+            <a href="#" class="social-link">Facebook</a>
+            <a href="#" class="social-link">Instagram</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2024 RES - Recupero Etico Sostenibile S.p.A. Tutti i diritti riservati.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODALI IMPIANTI -->
+
+  <!-- TMB con CSS -->
+  <div class="plant-modal-overlay" id="tmbModal" aria-hidden="true">
+    <div class="plant-modal" role="dialog" aria-modal="true" aria-labelledby="tmbModalTitle">
+      <button class="plant-modal-close" type="button" aria-label="Chiudi">&times;</button>
+      <div class="plant-modal-hero">
+        <img src="IMMAGINI/Impianto-di-trattamento-meccanico-biologico-con-produzione-di-CSS2.jpg"
+             alt="Impianto di trattamento meccanico biologico con produzione di CSS">
+      </div>
+      <h3 id="tmbModalTitle">Impianto di trattamento meccanico biologico con produzione di CSS</h3>
+      <p class="plant-modal-meta">Località Tufo Colonoco (IS) · Date: Dicembre 12, 2021 · Category: Impianti</p>
+
+      <p>
+        L’impianto di trattamento meccanico‑biologico con produzione di CSS, ubicato in località Tufo Colonoco nel Comune di Isernia, è autorizzato assieme al complesso impiantistico ai sensi dell’art. 29 quater, c. 10 del D.Lgs. 152/06, con D.D. n. 14 del 13/07/2015 aggiornato con D.D. n. 1697 del 04/05/2018 rilasciati dalla Regione Molise.
+      </p>
+      <p>
+        Le principali matrici trattate sono rifiuti urbani, rifiuti residuali della raccolta differenziata, rifiuti assimilati agli urbani e rifiuti speciali non pericolosi.
+      </p>
+
+      <p><strong>Linea di funzionamento del ciclo di lavorazione:</strong></p>
+      <ul>
+        <li>Fase di conferimento dei rifiuti</li>
+        <li>Fase di triturazione e vagliatura</li>
+        <li>Fase di deferrizzazione e separazione con classificatore balistico</li>
+        <li>Fase di separazione NIR della frazione pesante</li>
+        <li>Fase di raffinazione della frazione leggera</li>
+        <li>Fase di compattazione finale</li>
+      </ul>
+
+      <p>
+        L’impianto è dimensionato su un flusso in ingresso pari a 100 t/giorno, da cui derivano flussi in uscita classificabili in rifiuti combustibili (CDR), frazione organica, plastica, ferro e materiale residuale da inviare in discarica.
+      </p>
+      <p>
+        È dotato di un selettore ottico MISTRAL, basato su tecnologia NIR abbinata a rilevatore metalli, che consente la selezione separata o simultanea di diverse materie, riconoscendo le plastiche più ricorrenti (PET, PE) ed eliminando elementi ferrosi e non. La macchina effettua l’espulsione controllata degli oggetti mediante un sistema sincronizzato ad alta precisione che, al millisecondo, separa plastiche, metalli, carta e cartone.
+      </p>
+    </div>
+  </div>
+
+  <!-- Cogeneratore -->
+  <div class="plant-modal-overlay" id="cogModal" aria-hidden="true">
+    <div class="plant-modal" role="dialog" aria-modal="true" aria-labelledby="cogModalTitle">
+      <button class="plant-modal-close" type="button" aria-label="Chiudi">&times;</button>
+      <div class="plant-modal-hero">
+        <img src="IMMAGINI/Cogeneratore-per-recupero-energetico.jpg"
+             alt="Cogeneratore per recupero energetico">
+      </div>
+      <h3 id="cogModalTitle">Cogeneratore per recupero energetico</h3>
+      <p class="plant-modal-meta">Località Tufo Colonoco (IS) · Category: Impianti</p>
+
+      <p>
+        All’interno dell’area di pertinenza del polo impiantistico di Tufo Colonoco, l’azienda ha realizzato una rete di captazione del biogas prodotto dai rifiuti, convogliato verso l’impianto di cogenerazione.
+      </p>
+      <p>
+        L’impianto, di potenza nominale pari a circa 625 kW, produce energia elettrica attraverso un motore a combustione interna. Con un periodo di funzionamento di 7.500 ore annue, il cogeneratore produce indicativamente 4.700 MWh/anno immessi in continuo nella rete elettrica locale.
+      </p>
+
+      <div class="plant-gallery">
+        <img src="IMMAGINI/cabina-elettrica.jpg" alt="Cabina elettrica impianto di cogenerazione">
+      </div>
+    </div>
+  </div>
+
+  <!-- Discarica -->
+  <div class="plant-modal-overlay" id="discaricaModal" aria-hidden="true">
+    <div class="plant-modal" role="dialog" aria-modal="true" aria-labelledby="discaricaModalTitle">
+      <button class="plant-modal-close" type="button" aria-label="Chiudi">&times;</button>
+      <div class="plant-modal-hero">
+        <img src="IMMAGINI/Discarica_3_1.jpg" alt="Discarica per rifiuti non pericolosi">
+      </div>
+      <h3 id="discaricaModalTitle">Discarica per rifiuti non pericolosi</h3>
+      <p class="plant-modal-meta">Località Tufo Colonoco (IS) · Date: Dicembre 12, 2021 · Category: Impianti</p>
+
+      <p>
+        La discarica è ubicata in località Tufo Colonoco nel Comune di Isernia ed è classificata, ai sensi del D.Lgs. 36/2003, come discarica per rifiuti non pericolosi. È inserita tra gli impianti di smaltimento della Provincia di Isernia e nel Piano Regionale per la Gestione dei Rifiuti (Deliberazione Consiglio Regionale n. 100 del 1° marzo 2016).
+      </p>
+      <p>
+        I rifiuti scaricati nell’apposita area sono trasportati con pala cingolata o compattatore nella zona di interramento e disposti a “celle”, il cui fronte non supera gli 8 m e la profondità i 12 m; l’altezza ottimale varia tra 2 e 2,5 m.
+      </p>
+      <p>
+        Con adeguata compattazione, ottenuta con ripetuti passaggi della pala cingolata e l’uso di compattatori specifici per rifiuti solidi, è possibile stipare non meno di 250 t per cella. A fine giornata, dopo la compattazione, viene steso uno strato di terreno o biostabilizzato di 15–20 cm, evitando che restino rifiuti scoperti, anche sulle scarpate laterali.
+      </p>
+    </div>
+  </div>
+
+  <!-- Fotovoltaico -->
+  <div class="plant-modal-overlay" id="fvModal" aria-hidden="true">
+    <div class="plant-modal" role="dialog" aria-modal="true" aria-labelledby="fvModalTitle">
+      <button class="plant-modal-close" type="button" aria-label="Chiudi">&times;</button>
+      <div class="plant-modal-hero">
+        <img src="IMMAGINI/Fotovoltaico_1_1.jpg" alt="Impianto fotovoltaico">
+      </div>
+      <h3 id="fvModalTitle">Impianto fotovoltaico</h3>
+      <p class="plant-modal-meta">Category: Impianti · Date: Dicembre 12, 2021</p>
+
+      <p>
+        Nell’ambito delle energie rinnovabili, la società ha realizzato un impianto fotovoltaico a terra da 1 MW, perfettamente integrato con l’ambiente circostante.
+      </p>
+      <p>
+        L’impianto genera benefici energetici, ambientali e socio‑economici: miglioramento dell’area oggetto di intervento, contenimento della spesa energetica e dei costi di esercizio, sviluppo del settore locale degli installatori e manutentori, riduzione dell’inquinamento atmosferico con un’importante riduzione di CO<sub>2</sub> su base annua.
+      </p>
+    </div>
+  </div>
+
+  <!-- Compostaggio -->
+  <div class="plant-modal-overlay" id="compostModal" aria-hidden="true">
+    <div class="plant-modal" role="dialog" aria-modal="true" aria-labelledby="compostModalTitle">
+      <button class="plant-modal-close" type="button" aria-label="Chiudi">&times;</button>
+      <div class="plant-modal-hero">
+        <img src="IMMAGINI/Impianto-di-compostaggio.jpg" alt="Impianto di compostaggio">
+      </div>
+      <h3 id="compostModalTitle">Impianto di compostaggio</h3>
+      <p class="plant-modal-meta">Località Tufo Colonoco (IS) · Date: Dicembre 12, 2021 · Category: Impianti</p>
+
+      <p>
+        L’impianto di compostaggio è ubicato in località Tufo Colonoco nel Comune di Isernia ed è dotato di un sistema a maturazione forzata del materiale organico in ambiente chiuso. Il compostaggio intensivo in tunnel permette un controllo puntuale dei parametri di processo.
+      </p>
+      <p>
+        Il sistema impiantistico, definibile a “cumulo continuo aerato”, è caratterizzato da un sistema di insufflazione/aspirazione dell’aria per il corretto svolgimento dei fenomeni biossidativi. Il processo riproduce in condizioni controllate ed accelerate i meccanismi naturali di degradazione della sostanza organica, articolandosi in:
+        biossidazione accelerata e maturazione.
+      </p>
+
+      <div class="plant-gallery">
+        <img src="IMMAGINI/Compostaggio1-650x650.jpg" alt="Compostaggio 1">
+        <img src="IMMAGINI/compostaggio2-650x650.jpg" alt="Compostaggio 2">
+        <img src="IMMAGINI/compostaggio3-650x650.jpg" alt="Compostaggio 3">
+        <img src="IMMAGINI/compostaggio4-650x650.jpg" alt="Compostaggio 4">
+      </div>
+
+      <p>
+        Nella fase di biossidazione accelerata la biomassa presenta un elevato quantitativo di sostanza organica putrescibile, la cui degradazione richiede un notevole consumo di ossigeno. I processi biossidativi iniziali producono calore, anidride carbonica ed espellono i liquidi in eccesso; la frazione organica più facilmente degradabile (zuccheri, aminoacidi, acidi, ecc.) viene rapidamente digerita dai batteri termofili, con innalzamento della temperatura fino a valori superiori ai 70 °C.
+      </p>
+      <p>
+        Degradata la frazione più fermentescibile, l’attività batterica tende a ridursi e iniziano processi più lenti, responsabili dell’umificazione. La temperatura scende verso 45–55 °C, il pH si stabilizza intorno alla neutralità e l’umidità scende a valori non superiori al 40%. Si avvia così la fase microaerobica di maturazione che, attraverso la sintesi di polimeri complessi, porta alla formazione di un substrato utile per la produzione di humus.
+      </p>
+
+      <p><strong>Sezioni dell’impianto:</strong></p>
+      <ul>
+        <li>Ricevimento e stoccaggio iniziale dei materiali, preventivamente selezionati e, se necessario, triturati</li>
+        <li>Sezione di omogeneizzazione per la preparazione del substrato</li>
+        <li>Sezione di biossidazione accelerata in tunnel</li>
+        <li>Sezione di maturazione</li>
+        <li>Sezione di stoccaggio finale dei prodotti pronti al riutilizzo</li>
+      </ul>
+
+      <div class="plant-gallery">
+        <img src="IMMAGINI/compostaggio5-650x650.jpg" alt="Compostaggio 5">
+        <img src="IMMAGINI/compostaggio-6-650x650.jpg" alt="Compostaggio 6">
+        <img src="IMMAGINI/compostaggio-7-650x650.jpg" alt="Compostaggio 7">
+        <img src="IMMAGINI/compostaggio-8-650x650.jpg" alt="Compostaggio 8">
+      </div>
+
+      <p>
+        Nella sezione di biossidazione accelerata, l’aria necessaria al processo di degradazione viene insufflata nel pavimento forato del tunnel, attraversa la matrice e viene poi aspirata nel condotto di uscita per essere ricircolata, eventualmente miscelata con aria fresca per ossigenazione o raffrescamento. Esaurite le proprietà di trattamento, l’aria viene inviata al sistema di lavaggio e deodorazione (scrubber e biofiltro), garantendo il contenimento delle emissioni odorigene.
+      </p>
+    </div> <!-- fine modal compostaggio -->
+  </div> <!-- fine overlay compostModal -->
+
+  <!-- Selezione con produzione di CSS -->
+  <div class="plant-modal-overlay" id="selezioneCssModal" aria-hidden="true">
+    <div class="plant-modal" role="dialog" aria-modal="true" aria-labelledby="selezioneCssModalTitle">
+      <button class="plant-modal-close" type="button" aria-label="Chiudi">&times;</button>
+      <div class="plant-modal-hero">
+        <img src="IMMAGINI/Selezione_1.jpg" alt="Impianto di selezione con produzione di CSS">
+      </div>
+      <h3 id="selezioneCssModalTitle">Impianto di selezione con produzione di CSS</h3>
+      <p class="plant-modal-meta">Zona Industriale di Pozzilli (IS) · Date: Dicembre 12, 2021 · Category: Impianti</p>
+
+      <p>
+        L’impianto di valorizzazione della raccolta differenziata è ubicato nella Zona Industriale del Comune di Pozzilli (IS)
+        ed è autorizzato ai sensi dell’art. 208 del D.Lgs. 152/06 con provvedimento D.D. n. 1649 del 03/04/2017.
+      </p>
+      <p>
+        Nell’impianto vengono selezionati i rifiuti costituiti da imballaggi in materiali misti e monomateriale, provenienti
+        dalla raccolta differenziata, per produrre rifiuti omogenei e materie prime destinate ai consorzi di filiera per il
+        corretto riciclo, anche tramite l’utilizzo di un selettore ottico.
+      </p>
+
+      <p><strong>Tipologie principali di rifiuti selezionati:</strong></p>
+      <ul>
+        <li>Carta e cartone</li>
+        <li>Poliaccoppiati</li>
+        <li>Polietilentereftalato (PET)</li>
+        <li>Polietilene (PE)</li>
+        <li>Legno</li>
+        <li>Metalli ferrosi e non ferrosi</li>
+      </ul>
+
+      <p><strong>Sezione di lavorazione dei rifiuti ingombranti</strong></p>
+      <p>
+        L’impianto di trattamento dei beni durevoli si articola in una sola linea con il seguente flusso:
+      </p>
+      <ul>
+        <li>Smontaggio manuale con due rulliere folli e attrezzi manuali</li>
+        <li>Riduzione volumetrica con trituratore bialbero</li>
+        <li>Recupero metalli ferrosi tramite separazione magnetica</li>
+        <li>Recupero di rifiuti da conferire in messa in riserva (vetro, legno, plastica, ecc.)</li>
+      </ul>
+
+      <p><strong>Sezione di recupero della raccolta differenziata</strong></p>
+      <p>
+        I rifiuti da raccolta differenziata possono essere conferiti sia sfusi sia in sacchi. Le principali apparecchiature sono:
+      </p>
+      <ul>
+        <li>Aprisacchi alimentatore</li>
+        <li>Nastro di alimentazione al separatore balistico</li>
+        <li>Separatore balistico monostadio</li>
+        <li>Nastri trasportatori sopravaglio e sottovaglio</li>
+        <li>Cabine di selezione manuale sopravaglio e sottovaglio</li>
+        <li>Separatore magnetico a correnti parassite</li>
+        <li>Separatori ottici a due vie</li>
+        <li>Cabine di selezione manuale per l’affinatura finale</li>
+      </ul>
+
+      <p>
+        L’impianto è tecnologicamente avanzato e si avvale di separatori ottici a due vie che rilevano i materiali in funzione
+        della natura del polimero, gestiti da software dedicati. Il riconoscimento avviene tramite scansione all’infrarosso
+        confrontata con un database di spettri; l’espulsione è ottenuta mediante getti di aria compressa che separano
+        rapidamente le diverse frazioni.
+      </p>
+    </div>
+  </div>
+
+  <!-- Selezione spinta delle plastiche -->
+  <div class="plant-modal-overlay" id="selezioneSpintaModal" aria-hidden="true">
+    <div class="plant-modal" role="dialog" aria-modal="true" aria-labelledby="selezioneSpintaModalTitle">
+      <button class="plant-modal-close" type="button" aria-label="Chiudi">&times;</button>
+      <div class="plant-modal-hero">
+        <img src="IMMAGINI/Impianto-Selezione-Spinta-3.jpg" alt="Impianto di selezione spinta delle plastiche">
+      </div>
+      <h3 id="selezioneSpintaModalTitle">Impianto di selezione spinta delle plastiche</h3>
+      <p class="plant-modal-meta">Date: Marzo 15, 2024 · Category: Impianti</p>
+
+      <p>
+        Il processo di selezione spinta consente di suddividere il flusso dei rifiuti di imballaggio in plastica in ingresso
+        in diverse frazioni omogenee, in funzione del tipo di polimero e del colore, con percentuali di impurità molto basse,
+        garantite dall’integrazione tra sistemi automatici e selezione manuale.
+      </p>
+
+      <p><strong>Frazioni selezionate dal processo:</strong></p>
+      <ul>
+        <li>CTA – Contenitori in PET azzurrato</li>
+        <li>CTL – Contenitori in PET incolore</li>
+        <li>CTC – Contenitori in PET colorato</li>
+        <li>CTE – Contenitori in HDPE</li>
+        <li>PLASMIX FINE – Plastiche miste fini</li>
+        <li>PLASMIX – Plastiche miste</li>
+        <li>FIL/M – Imballaggi flessibili in plastica</li>
+        <li>FIL/S – Film di imballaggio</li>
+        <li>IPP – Imballaggi misti in polipropilene</li>
+        <li>TL – Termine linea, scarti</li>
+        <li>Metalli ferrosi / Ferro</li>
+        <li>Metalli non ferrosi / Alluminio</li>
+      </ul>
+
+      <p><strong>Dati tecnici di prestazione:</strong></p>
+      <ul>
+        <li>Capacità oraria: 13 t/h</li>
+        <li>Ore lavorative: 10 h/giorno</li>
+        <li>Capacità giornaliera: 130 t/giorno</li>
+        <li>Giorni lavorativi: 310</li>
+        <li>Capacità annua: circa 40.300 t/anno</li>
+      </ul>
+      <p>
+        L’impianto può essere pianificato su un ciclo di 24 h/giorno, con un incremento della capacità annua fino a circa
+        80.000 t/anno, previa richiesta di autorizzazione regionale.
+      </p>
+    </div>
+  </div>
+
+  <!-- Impianto di lavaggio -->
+  <div class="plant-modal-overlay" id="lavaggioModal" aria-hidden="true">
+    <div class="plant-modal" role="dialog" aria-modal="true" aria-labelledby="lavaggioModalTitle">
+      <button class="plant-modal-close" type="button" aria-label="Chiudi">&times;</button>
+      <div class="plant-modal-hero">
+        <img src="IMMAGINI/Impianto-di-lavaggio-2.jpg" alt="Impianto di lavaggio">
+      </div>
+      <h3 id="lavaggioModalTitle">Impianto di lavaggio</h3>
+      <p class="plant-modal-meta">Date: Ottobre 23, 2024 · Category: Impianti</p>
+
+      <p>
+        La linea di trattamento consiste in una moderna linea di lavaggio del PET recuperato dalla fase di selezione spinta
+        o acquistato direttamente sul mercato. Le balle di materiale pressato (contenitori in PET azzurrato, incolore o colorato)
+        vengono inviate in testa all’impianto e sottoposte a una serie di lavorazioni per ottenere scaglie in r‑PET (PET riciclato)
+        di qualità molto prossima al polimero vergine.
+      </p>
+      <p>
+        Le scaglie sono sottoposte a controllo qualità nei laboratori RES per rispettare i vincoli della UNI 10667
+        e classificarle come Materia Prima Seconda. L’obiettivo a medio‑breve termine è ottenere un polimero riciclato
+        idoneo alla produzione di fibre tessili con caratteristiche innovative. L’impianto è predisposto anche per la
+        lavorazione di PP e HDPE.
+      </p>
+
+      <p><strong>Input</strong> (balle di PET, HDPE o PP)</p>
+      <div class="plant-gallery">
+        <img src="IMMAGINI/balla-pet (1).png" alt="Balle di PET - Input">
+      </div>
+
+      <p><strong>Output</strong> (scaglie di PET, HDPE o PP)</p>
+      <div class="plant-gallery">
+        <img src="IMMAGINI/flake (1).jpg" alt="Scaglie di PET - Output">
+      </div>
+
+      <p><strong>Dati tecnici di prestazione:</strong></p>
+      <ul>
+        <li>Capacità oraria: 1,1 t/h</li>
+        <li>Ore lavorative: 24 h/giorno</li>
+        <li>Giorni lavorativi: 310</li>
+        <li>Capacità annua: circa 8.000 t/anno</li>
+      </ul>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    // Apertura / chiusura modali impianti
+    const plantOpenButtons = document.querySelectorAll('.plant-modal-open');
+    const plantOverlays = document.querySelectorAll('.plant-modal-overlay');
+
+    plantOpenButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.getAttribute('data-modal');
+        const overlay = document.getElementById(id);
+        if (overlay) {
+          overlay.classList.add('active');
+          overlay.setAttribute('aria-hidden', 'false');
+          document.body.style.overflow = 'hidden';
+        }
+      });
+    });
+
+    plantOverlays.forEach(overlay => {
+      const closeBtn = overlay.querySelector('.plant-modal-close');
+
+      const closeModal = () => {
+        overlay.classList.remove('active');
+        overlay.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+      };
+
+      if (closeBtn) {
+        closeBtn.addEventListener('click', closeModal);
+      }
+
+      overlay.addEventListener('click', (e) => {
+        if (e.target === overlay) closeModal();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && overlay.classList.contains('active')) {
+          closeModal();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
+

@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Centro Ricerca | RES - Recupero Etico Sostenibile</title>
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Stili specifici per Centro Ricerca -->
+  <style>
+    .cr-hero {
+      margin-top: 70px;
+      padding: 60px 20px 40px;
+      background: linear-gradient(135deg, rgba(0,61,130,0.12) 0%, rgba(195,23,59,0.08) 100%);
+    }
+
+    .cr-hero-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0,1.1fr) minmax(0,1fr);
+      gap: 40px;
+      align-items: center;
+    }
+
+    .cr-hero-title {
+      font-size: 44px;
+      font-weight: 800;
+      margin-bottom: 16px;
+      color: #1A1A1A;
+    }
+
+    .cr-hero-text {
+      font-size: 18px;
+      color: #555;
+      line-height: 1.8;
+    }
+
+    .cr-hero-image-wrapper {
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.18);
+    }
+
+    .cr-hero-image-wrapper img {
+      width: 100%;
+      display: block;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    @media (max-width: 900px) {
+      .cr-hero-inner {
+        grid-template-columns: 1fr;
+      }
+      .cr-hero-title {
+        font-size: 32px;
+      }
+    }
+
+    /* Pilastri (Ricerca / Sviluppo / Consulenza) */
+    .cr-pillars {
+      padding: 60px 20px 20px;
+      background: #fff;
+    }
+
+    .cr-pillars-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .cr-pillars-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 30px;
+      position: relative;
+      margin-top: 32px;
+    }
+
+    .cr-pillars-line::before {
+      content: "";
+      position: absolute;
+      top: 38px;
+      left: 0;
+      right: 0;
+      border-top: 1px dashed #CFCFCF;
+      z-index: 0;
+    }
+
+    .cr-pillar {
+      flex: 1 1 0;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .cr-pillar-number {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: #1A1A1A;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 12px;
+      font-weight: 700;
+      font-size: 18px;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.2);
+    }
+
+    .cr-pillar h3 {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #1A1A1A;
+    }
+
+    .cr-pillar p {
+      font-size: 14px;
+      color: #666;
+      max-width: 280px;
+      margin: 0 auto;
+    }
+
+    @media (max-width: 900px) {
+      .cr-pillars-line {
+        flex-direction: column;
+      }
+      .cr-pillars-line::before {
+        display: none;
+      }
+      .cr-pillar {
+        text-align: left;
+      }
+      .cr-pillar-number {
+        margin: 0 0 8px;
+      }
+      .cr-pillar p {
+        margin: 0;
+      }
+    }
+
+    /* Popup (modali) */
+    .cr-modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+      padding: 20px;
+    }
+
+    .cr-modal-overlay.active {
+      display: flex;
+    }
+
+    .cr-modal {
+      background: #fff;
+      border-radius: 16px;
+      max-width: 960px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 24px 28px 28px;
+      position: relative;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.4);
+      animation: crModalIn 0.25s ease-out;
+    }
+
+    @keyframes crModalIn {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .cr-modal-close {
+      position: sticky;
+      top: 0;
+      float: right;
+      margin-left: auto;
+      border: none;
+      background: transparent;
+      font-size: 26px;
+      font-weight: 600;
+      color: #555;
+      cursor: pointer;
+      z-index: 10;
+    }
+
+    .cr-modal h3 {
+      margin: 8px 0 12px;
+      font-size: 24px;
+      font-weight: 800;
+      color: #1A1A1A;
+    }
+
+    .cr-modal-subtitle {
+      font-size: 14px;
+      color: #777;
+      margin-bottom: 16px;
+    }
+
+    .cr-modal-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      margin-top: 12px;
+    }
+
+    .cr-modal-item {
+      display: grid;
+      grid-template-columns: minmax(0,1.4fr) minmax(0,1fr);
+      gap: 18px;
+      align-items: flex-start;
+      border-radius: 12px;
+      background: #FAFAFA;
+      padding: 16px;
+    }
+
+    .cr-modal-item h4 {
+      font-size: 16px;
+      margin-bottom: 8px;
+      color: #003D82;
+    }
+
+    .cr-modal-item p {
+      font-size: 14px;
+      color: #555;
+    }
+
+    .cr-modal-item img {
+      width: 100%;
+      border-radius: 10px;
+      object-fit: cover;
+      max-height: 200px;
+    }
+
+    @media (max-width: 800px) {
+      .cr-modal-item {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Accordion semplice per Test e caratterizzazione */
+    .cr-accordion {
+      margin-top: 16px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .cr-accordion details {
+      border-radius: 10px;
+      border: 1px solid #E0E0E0;
+      padding: 10px 12px;
+      background: #FAFAFA;
+    }
+
+    .cr-accordion summary {
+      cursor: pointer;
+      list-style: none;
+      font-weight: 600;
+      color: #1A1A1A;
+    }
+
+    .cr-accordion summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .cr-accordion summary::after {
+      content: "+";
+      float: right;
+      font-weight: 700;
+      color: #C3173B;
+    }
+
+    .cr-accordion details[open] summary::after {
+      content: "–";
+    }
+
+    .cr-accordion p {
+      font-size: 14px;
+      color: #555;
+      margin-top: 8px;
+    }
+
+    .cr-accordion img {
+      width: 100%;
+      max-width: 360px;
+      margin-top: 8px;
+      border-radius: 8px;
+      display: block;
+    }
+
+    /* Stepper Recycled to... textile */
+    .cr-stepper {
+      padding: 80px 20px 40px;
+      background: #F5F5F5;
+    }
+
+    .cr-stepper-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .cr-stepper-title {
+      font-size: 26px;
+      font-weight: 800;
+      margin-bottom: 12px;
+      color: #1A1A1A;
+    }
+
+    .cr-stepper-row {
+      display: flex;
+      gap: 24px;
+      margin-top: 24px;
+      position: relative;
+    }
+
+    .cr-stepper-row::before {
+      content:"";
+      position:absolute;
+      top: 34px;
+      left: 0;
+      right: 0;
+      border-top:1px dashed #CFCFCF;
+      z-index: 0;
+    }
+
+    .cr-step {
+      flex: 1 1 0;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .cr-step-circle {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: linear-gradient(135deg,#003D82,#C3173B);
+      color:#fff;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      margin: 0 auto 8px;
+      font-weight:700;
+      font-size:18px;
+    }
+
+    .cr-step-label {
+      font-weight: 600;
+      color:#1A1A1A;
+      margin-bottom: 8px;
+    }
+
+    .cr-step img {
+      width: 100%;
+      max-width: 260px;
+      margin: 12px auto 0;
+      border-radius: 12px;
+      display:block;
+      box-shadow:0 10px 26px rgba(0,0,0,0.15);
+      object-fit: cover;
+    }
+
+    @media (max-width: 900px) {
+      .cr-stepper-row {
+        flex-direction: column;
+      }
+      .cr-stepper-row::before {
+        display:none;
+      }
+      .cr-step {
+        text-align:left;
+      }
+      .cr-step img {
+        margin-left:0;
+      }
+    }
+
+    /* Before / After */
+    .cr-before-after {
+      padding: 60px 20px;
+      background:#fff;
+    }
+
+    .cr-ba-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .cr-ba-grid {
+      display:grid;
+      grid-template-columns: repeat(auto-fit,minmax(260px,1fr));
+      gap:24px;
+      margin-top:24px;
+    }
+
+    .cr-ba-card {
+      background:#FAFAFA;
+      border-radius: 16px;
+      padding: 18px;
+      text-align:center;
+      border:1px solid #E0E0E0;
+    }
+
+    .cr-ba-card h3 {
+      font-size:16px;
+      font-weight:700;
+      margin-bottom:8px;
+      color:#1A1A1A;
+    }
+
+    .cr-ba-card img {
+      width:100%;
+      max-height:260px;
+      object-fit:cover;
+      border-radius: 12px;
+      box-shadow:0 10px 26px rgba(0,0,0,0.12);
+    }
+
+    /* Banner contattaci */
+    .cr-banner {
+      padding: 40px 20px 80px;
+      background:#F5F5F5;
+    }
+
+    .cr-banner-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .cr-banner-inner a {
+      display:block;
+      border-radius:20px;
+      overflow:hidden;
+      box-shadow:0 18px 46px rgba(0,0,0,0.22);
+    }
+
+    .cr-banner-inner img {
+      width:100%;
+      display:block;
+      object-fit:cover;
+    }
+
+    @media (max-width: 768px) {
+      .cr-stepper {
+        padding-top: 50px;
+      }
+      .cr-before-after {
+        padding-top: 40px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="navbar-container">
+      <div class="navbar-logo">
+        <svg class="logo-icon" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="15" cy="15" r="6" fill="#C3173B"/>
+          <circle cx="45" cy="15" r="6" fill="#003D82"/>
+          <circle cx="30" cy="40" r="6" fill="#E87722"/>
+          <line x1="15" y1="15" x2="30" y2="40" stroke="#003D82" stroke-width="2"/>
+          <line x1="45" y1="15" x2="30" y2="40" stroke="#C3173B" stroke-width="2"/>
+        </svg>
+        <span>RES</span>
+      </div>
+      <button class="navbar-toggle" id="navToggle">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="navbar-menu" id="navMenu">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="azienda.html" class="nav-link">Azienda</a></li>
+        <li><a href="impianti.html" class="nav-link">Impianti</a></li>
+        <li><a href="centro-ricerca.html" class="nav-link active">Centro Ricerca</a></li>
+        <li><a href="contatti.html" class="nav-link">Contatti</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero centro ricerca -->
+  <section class="cr-hero">
+    <div class="cr-hero-inner">
+      <div>
+        <h1 class="cr-hero-title">Centro Ricerca</h1>
+        <p class="cr-hero-text">
+          RES dispone di un centro di ricerca e sviluppo che sorge presso l’ex centro di ricerca Mossi &amp; Ghisolfi.
+          Si estende su una superficie di 18.000 mq adiacente all’impianto di selezione di Pozzilli, acquistato nel 2019
+          e attivo dalla seconda metà del 2022.
+        </p>
+        <p class="cr-hero-text" style="margin-top:16px;">
+          Il Centro di Ricerca e Sviluppo di Pozzilli riveste un ruolo chiave nella strategia futura della società,
+          che intende fare leva sul know‑how acquisito nel settore dei rifiuti per sviluppare nuove iniziative industriali
+          in ambito circular economy e, al contempo, trasferire tecnologia agli impianti del Gruppo già in esercizio.
+        </p>
+      </div>
+      <div class="cr-hero-image-wrapper">
+        <img src="IMMAGINI/FOTO-CENTRO-RICERCA.jpg" alt="Centro di ricerca RES">
+      </div>
+    </div>
+  </section>
+
+  <!-- Pilastri Ricerca / Sviluppo / Consulenza -->
+  <section class="cr-pillars">
+    <div class="cr-pillars-inner">
+      <div class="section-header" style="text-align:left;margin-bottom:24px;">
+        <h2>I pilastri del Centro</h2>
+        <p>Ricerca, sviluppo e consulenza per la circular economy</p>
+      </div>
+
+      <div class="cr-pillars-line">
+        <div class="cr-pillar">
+          <div class="cr-pillar-number">1.</div>
+          <h3>Ricerca</h3>
+          <p>Avviamo progetti di ricerca finalizzati al recupero delle materie.</p>
+        </div>
+        <div class="cr-pillar">
+          <div class="cr-pillar-number">2.</div>
+          <h3>Sviluppo</h3>
+          <p>Riutilizzo dei materiali di scarto plastici, soprattutto nel settore tessile.</p>
+        </div>
+        <div class="cr-pillar">
+          <div class="cr-pillar-number">3.</div>
+          <h3>Consulenza</h3>
+          <p>Re‑ingegnerizzazione di processi e prodotti per ridurre l’impronta ecologica.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Aree del centro (con pop-up) -->
+  <section class="services" style="padding-top:60px;">
+    <div class="container">
+      <div class="section-header">
+        <h2>Aree del Centro Ricerca</h2>
+        <p>Laboratori, area tecnica e test di caratterizzazione</p>
+      </div>
+
+      <div class="services-grid">
+        <!-- Laboratori -->
+        <div class="service-card">
+          <h3>Laboratori</h3>
+          <p>
+            I nostri laboratori sono dotati di strumenti per la caratterizzazione chimico‑fisica, termica,
+            meccanica e reologica dei materiali polimerici. Si effettuano analisi in conformità alle principali
+            normative internazionali ISO e ASTM.
+          </p>
+          <button class="btn btn-outline cr-modal-open" data-modal="labModal">Scopri di più</button>
+        </div>
+
+        <!-- Area tecnica -->
+        <div class="service-card">
+          <h3>Area tecnica</h3>
+          <p>
+            È provvista di tre macchinari per la lavorazione dei polimeri, con cui è possibile ottenere compound,
+            provini sui quali eseguire test di trazione, flessione e compressione, e filati per applicazioni tessili.
+          </p>
+          <button class="btn btn-outline cr-modal-open" data-modal="techModal">Scopri di più</button>
+        </div>
+
+        <!-- Test e caratterizzazione -->
+        <div class="service-card">
+          <h3>Test e caratterizzazione</h3>
+          <p>
+            L’obiettivo è avviare progetti di R&amp;S finalizzati al recupero delle materie plastiche, effettuando
+            test e caratterizzazione per supportare le aziende nel ridurre l’impronta ecologica dei loro prodotti.
+          </p>
+          <button class="btn btn-outline cr-modal-open" data-modal="testModal">Scopri di più</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stepper Recycled to... textile -->
+  <section class="cr-stepper">
+    <div class="cr-stepper-inner">
+      <div class="section-header" style="text-align:left;margin-bottom:24px;">
+        <h2 class="cr-stepper-title">Recycled to... textile</h2>
+        <p>Dal rifiuto plastico al filato: il percorso del materiale</p>
+      </div>
+
+      <div class="cr-stepper-row">
+        <div class="cr-step">
+          <div class="cr-step-circle">1</div>
+          <div class="cr-step-label">rPET</div>
+          <p style="font-size:14px;color:#666;">Scaglie in r‑PET provenienti dal riciclo delle bottiglie.</p>
+          <img src="IMMAGINI/rPET_.png" alt="Scaglie rPET">
+        </div>
+        <div class="cr-step">
+          <div class="cr-step-circle">2</div>
+          <div class="cr-step-label">Filatura</div>
+          <p style="font-size:14px;color:#666;">Processo di filatura in continuo per trasformare il polimero in fibra.</p>
+          <img src="IMMAGINI/macchina-di-filatura-3-spinning_-768x576.jpg" alt="Macchina di filatura">
+        </div>
+        <div class="cr-step">
+          <div class="cr-step-circle">3</div>
+          <div class="cr-step-label">Filato</div>
+          <p style="font-size:14px;color:#666;">Filato sintetico utilizzabile nel settore tessile.</p>
+          <img src="IMMAGINI/Filato.png" alt="Filato">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Before / After -->
+  <section class="cr-before-after">
+    <div class="cr-ba-inner">
+      <div class="section-header" style="text-align:left;margin-bottom:16px;">
+        <h2>Before / After</h2>
+        <p>Dai polimeri grezzi a nuove applicazioni</p>
+      </div>
+      <div class="cr-ba-grid">
+        <div class="cr-ba-card">
+          <h3>Before</h3>
+          <p style="font-size:14px;color:#666;margin-bottom:8px;">Polimeri bianchi in ingresso al processo.</p>
+          <img src="IMMAGINI/polimeri-bianchi.jpg" alt="Polimeri bianchi">
+        </div>
+        <div class="cr-ba-card">
+          <h3>After</h3>
+          <p style="font-size:14px;color:#666;margin-bottom:8px;">Nuovi prodotti e imballaggi in plastica riciclata.</p>
+          <img src="IMMAGINI/Bottiglie-plastica_.jpg" alt="Bottiglie in plastica">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Banner contattaci -->
+  <section class="cr-banner">
+    <div class="cr-banner-inner">
+      <a href="contatti.html">
+        <img src="IMMAGINI/Banner_contattaci_2.jpeg" alt="Banner contattaci RES">
+      </a>
+    </div>
+  </section>
+
+  <!-- MODALI -->
+
+  <!-- Modal Laboratori -->
+  <div class="cr-modal-overlay" id="labModal" aria-hidden="true">
+    <div class="cr-modal" role="dialog" aria-modal="true" aria-labelledby="labModalTitle">
+      <button class="cr-modal-close" type="button" aria-label="Chiudi">&times;</button>
+      <h3 id="labModalTitle">Laboratori</h3>
+      <p class="cr-modal-subtitle">Strumenti di laboratorio per la caratterizzazione dei materiali polimerici</p>
+
+      <div class="cr-modal-grid">
+        <div class="cr-modal-item">
+          <div>
+            <h4>NICOLET IS20 FT‑IR Spectrometer ThermoFisher</h4>
+            <p>
+              La spettroscopia infrarossa è una tecnica spettroscopica di assorbimento utilizzata per l’identificazione
+              della composizione chimica dei materiali. Permette di riconoscere la natura dei polimeri e valutare la presenza di additivi e cariche.
+            </p>
+          </div>
+          <img src="IMMAGINI/IR-1152x1536.jpg" alt="Spettrometro FT-IR">
+        </div>
+
+        <div class="cr-modal-item">
+          <div>
+            <h4>DSC3 Mettler Toledo</h4>
+            <p>
+              La calorimetria differenziale a scansione (ISO 11357) fornisce un quadro termico del materiale, individuando
+              punto di fusione, temperatura di cristallizzazione, transizioni vetrose, temperatura di degradazione
+              e percentuale di cristallinità.
+            </p>
+          </div>
+          <img src="IMMAGINI/DSC-1152x1536.jpg" alt="Strumento DSC">
+        </div>
+
+        <div class="cr-modal-item">
+          <div>
+            <h4>Dinamometro Instron</h4>
+            <p>
+              Le proprietà tensili costituiscono una delle principali indicazioni della resistenza di un materiale.
+              La prova di trazione, secondo ASTM D638‑14, registra la curva sforzo‑deformazione e fornisce modulo elastico,
+              snervamento, rottura e allungamento.
+            </p>
+          </div>
+          <img src="IMMAGINI/DINAMOMETRO-1152x1536.jpg" alt="Dinamometro Instron">
+        </div>
+
+        <div class="cr-modal-item">
+          <div>
+            <h4>Melt Flow MF30 Instron</h4>
+            <p>
+              La determinazione dell’indice di fluidità (MFR) studia il comportamento reologico del materiale.
+              L’MFR rappresenta la quantità di polimero che fuoriesce dal capillare del plastometro, sotto determinati carichi,
+              in condizioni di temperatura definite dalla norma ISO 1133.
+            </p>
+          </div>
+          <img src="IMMAGINI/MFI-e1696165955665.jpg" alt="Melt Flow Indexer">
+        </div>
+
+        <div class="cr-modal-item">
+          <div>
+            <h4>Analizzatore di umidità HE73 Mettler Toledo</h4>
+            <p>
+              Gli analizzatori di umidità misurano il contenuto d’acqua tramite il metodo della perdita per essiccamento.
+              Sono adatti ad attività di produzione e controllo qualità in vari settori, tra cui alimentare, farmaceutico e chimico.
+            </p>
+          </div>
+          <img src="IMMAGINI/BILANCIA-ALOGENA.jpg" alt="Analizzatore di umidità">
+        </div>
+
+        <div class="cr-modal-item">
+          <div>
+            <h4>Bilancia idrostatica Mettler Toledo</h4>
+            <p>
+              La determinazione della densità secondo ISO 1183 permette di ottenere risultati affidabili, correlando massa
+              e volume del campione. Questo parametro è fondamentale per la corretta caratterizzazione dei compound polimerici.
+            </p>
+          </div>
+          <img src="IMMAGINI/BILANCIA-IDROSTATICA.jpg" alt="Bilancia idrostatica">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Area tecnica -->
+  <div class="cr-modal-overlay" id="techModal" aria-hidden="true">
+    <div class="cr-modal" role="dialog" aria-modal="true" aria-labelledby="techModalTitle">
+      <button class="cr-modal-close" type="button" aria-label="Chiudi">&times;</button>
+      <h3 id="techModalTitle">Area tecnica</h3>
+      <p class="cr-modal-subtitle">Macchinari per la lavorazione dei polimeri e la prototipazione</p>
+
+      <div class="cr-modal-grid">
+        <div class="cr-modal-item">
+          <div>
+            <h4>Estrusore bivite corotante Ø 25 mm COMAC</h4>
+            <p>
+              Nel processo di estrusione e compounding i polimeri vengono dosati, fusi e omogeneamente miscelati
+              con additivi (polveri, fibre, cariche) per ottenere granuli da utilizzare in diverse tecnologie di trasformazione.
+              L’estrusore lavora anche scaglie e polveri, con una produttività di circa 20 kg/h.
+            </p>
+          </div>
+          <img src="IMMAGINI/estrusore-foto-bella-1536x1152.jpeg" alt="Estrusore bivite corotante">
+        </div>
+
+        <div class="cr-modal-item">
+          <div>
+            <h4>Pressa ad iniezione BOY 25E</h4>
+            <p>
+              Lo stampaggio ad iniezione trasforma il materiale plastico in prodotto finito attraverso la fusione dei granuli e
+              la loro iniezione in uno stampo raffreddato. La pressa BOY 25E consente di realizzare provini ASTM da sottoporre
+              a prove meccaniche; è possibile deumidificare i materiali con gli ausiliari presenti.
+            </p>
+          </div>
+          <img src="IMMAGINI/PRESSA-1_-1536x1152.jpg" alt="Pressa ad iniezione BOY 25E">
+        </div>
+
+        <div class="cr-modal-item">
+          <div>
+            <h4>Macchina di filatura</h4>
+            <p>
+              La filatura è un processo di produzione per la creazione di fibre sintetiche. Si tratta di un impianto
+              composto da tre estrusori da circa 10 kg/h a una testa con due pacchi di filiere, dove ognuna estrude
+              circa 100 filamenti che possono essere pre‑orientati o completamente orientati nella zona di spinning.
+            </p>
+          </div>
+          <img src="IMMAGINI/SPINNING-FILATRICE_-1536x1152.jpg" alt="Macchina di filatura">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Test e caratterizzazione -->
+  <div class="cr-modal-overlay" id="testModal" aria-hidden="true">
+    <div class="cr-modal" role="dialog" aria-modal="true" aria-labelledby="testModalTitle">
+      <button class="cr-modal-close" type="button" aria-label="Chiudi">&times;</button>
+      <h3 id="testModalTitle">Test e caratterizzazione</h3>
+      <p class="cr-modal-subtitle">
+        Analisi di caratterizzazione chimico‑fisica, termica, meccanica e reologica dei materiali plastici
+      </p>
+
+      <p style="font-size:14px;color:#555;margin-top:8px;">
+        Per poter dar seguito al recupero e riutilizzo dei materiali è fondamentale identificare il polimero che
+        costituisce il campione ed evidenziare l’eventuale presenza di additivi/cariche, ottenendo il maggior numero
+        possibile di informazioni sulla natura chimica e sulla composizione dei manufatti plastici.
+      </p>
+
+      <p style="font-size:14px;color:#555;margin-top:8px;">
+        Di seguito le principali analisi svolte nei nostri laboratori:
+      </p>
+
+      <div class="cr-accordion">
+        <!-- FT/IR -->
+        <details>
+          <summary>SPETTROSCOPIA INFRAROSSA (FT/IR)</summary>
+          <p>
+            Tipologia di analisi: caratterizzazione chimico‑fisica‑termica.
+            Questa tecnica viene utilizzata per riconoscere la natura chimica dei materiali; attraverso lo spettrogramma
+            è possibile ricavare informazioni su nuovi compound o blend polimerici.
+          </p>
+          <img src="IMMAGINI/Spettroscopia.png" alt="Spettroscopia infrarossa">
+        </details>
+
+        <!-- DSC -->
+        <details>
+          <summary>CALORIMETRIA DIFFERENZIALE A SCANSIONE ISO 11357 (DSC)</summary>
+          <p>
+            Tipologia di analisi: caratterizzazione chimico‑fisica‑termica.
+            Questa tecnica è di supporto all’analisi FT/IR per identificare il polimero in esame, fornendo un quadro
+            termico del campione e informazioni sulla cristallinità del materiale plastico.
+          </p>
+          <img src="IMMAGINI/Calorimentria.png" alt="Calorimetria differenziale a scansione">
+        </details>
+
+        <!-- Densità -->
+        <details>
+          <summary>DETERMINAZIONE DELLA DENSITÀ ISO 1183 (BILANCIA IDROSTATICA)</summary>
+          <p>
+            Tipologia di analisi: caratterizzazione chimico‑fisica‑termica.
+            Questa analisi consente di ottenere la densità del polimero o del compound e fornisce un importante riscontro
+            nell’identificazione e caratterizzazione del campione.
+          </p>
+        </details>
+
+        <!-- Umidità -->
+        <details>
+          <summary>CONTENUTO DI UMIDITÀ (BILANCIA ALOGENA)</summary>
+          <p>
+            Tipologia di analisi: caratterizzazione chimico‑fisica‑termica.
+            La prova determina il contenuto di umidità dei polimeri, parametro fisico critico perché influenza la
+            lavorazione del granulo nelle macchine di prototipazione e la qualità del semilavorato o del prodotto finito.
+          </p>
+        </details>
+
+        <!-- MFI -->
+        <details>
+          <summary>INDICE DI FLUIDITÀ DEL FUSO ISO 1133 (MFI)</summary>
+          <p>
+            Tipologia di analisi: caratterizzazione reologica.
+            La determinazione dell’indice di fluidità del fuso consente di ottenere informazioni di base e specifiche
+            fondamentali per ottimizzare il processo di trasformazione di un polimero o la produzione di un nuovo
+            compound/blend.
+          </p>
+        </details>
+
+        <!-- Prova di trazione -->
+        <details>
+          <summary>PROVA DI TRAZIONE ASTM D638‑14 (RESISTENZA, MODULO E ALLUNGAMENTO)</summary>
+          <p>
+            Tipologia di analisi: caratterizzazione meccanica.
+            Questa prova distruttiva valuta le principali proprietà meccaniche presenti nelle schede tecniche su provini
+            standard e registra la curva sforzo‑deformazione nel corso dell’analisi. È possibile ricavare informazioni
+            sulla matrice polimerica e confrontarla con matrici caricate o additivate.
+          </p>
+          <img src="IMMAGINI/Prova-trazione.png" alt="Prova di trazione">
+        </details>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer (puoi riutilizzare lo stesso di index/impianti/azienda) -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-section">
+          <h4>RES</h4>
+          <p>Recupero Etico Sostenibile S.p.A.<br>Leader nella circular economy</p>
+        </div>
+        <div class="footer-section">
+          <h4>Link utili</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="azienda.html">Azienda</a></li>
+            <li><a href="impianti.html">Impianti</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4>Contatti</h4>
+          <p>Email: info@recuperoeticosostenibile.it<br>Tel: +39 0865 290645</p>
+        </div>
+        <div class="footer-section">
+          <h4>Seguici</h4>
+          <div class="social-links">
+            <a href="#" class="social-link">LinkedIn</a>
+            <a href="#" class="social-link">Facebook</a>
+            <a href="#" class="social-link">Instagram</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2024 RES - Recupero Etico Sostenibile S.p.A. Tutti i diritti riservati.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    // Apertura/chiusura modali Centro Ricerca
+    const crOpenButtons = document.querySelectorAll('.cr-modal-open');
+    const crOverlays = document.querySelectorAll('.cr-modal-overlay');
+
+    crOpenButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.getAttribute('data-modal');
+        const overlay = document.getElementById(id);
+        if (overlay) {
+          overlay.classList.add('active');
+          overlay.setAttribute('aria-hidden', 'false');
+          document.body.style.overflow = 'hidden';
+        }
+      });
+    });
+
+    crOverlays.forEach(overlay => {
+      const closeBtn = overlay.querySelector('.cr-modal-close');
+      const closeModal = () => {
+        overlay.classList.remove('active');
+        overlay.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+      };
+
+      closeBtn.addEventListener('click', closeModal);
+      overlay.addEventListener('click', (e) => {
+        if (e.target === overlay) closeModal();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && overlay.classList.contains('active')) {
+          closeModal();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
